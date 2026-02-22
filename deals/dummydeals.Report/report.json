@@ -1,0 +1,88 @@
+{
+  "config": "{\"version\":\"5.66\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU10\",\"type\":2,\"version\":{\"visual\":\"1.8.95\",\"report\":\"2.0.95\",\"page\":\"1.3.95\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"filterSortOrder\":3,\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "filters": "[]",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU10",
+            "path": "BaseThemes/CY24SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{\"objects\":{\"background\":[{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"60D\"}}}}}]}}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[{\"name\":\"01acd3bb2b06e38c184e\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"dim_date\"}},\"Property\":\"year\"}},\"type\":\"Categorical\",\"howCreated\":1,\"objects\":{}}]",
+      "height": 720.00,
+      "name": "b3a21feb407860e23d0c",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"00e3a82592b9b3b3c45a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":22.01834862385321,\"y\":5.137614678899082,\"z\":3,\"width\":380,\"height\":110,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Deals measures.Antall prosjekter\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Deals measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Antall prosjekter\"},\"Name\":\"Deals measures.Antall prosjekter\",\"NativeReferenceName\":\"Antall prosjekter\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Antall prosjekter\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 380.00,
+          "x": 22.02,
+          "y": 5.14,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"0fc5bdef3505c0b16591\",\"layouts\":[{\"id\":0,\"position\":{\"x\":22.01834862385321,\"y\":463.8532110091743,\"z\":5,\"width\":1230.8256880733945,\"height\":223.11926605504587,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.week_start_date.Variation.Date Hierarchy.Year\",\"active\":true},{\"queryRef\":\"dim_date.week_start_date.Variation.Date Hierarchy.Quarter\",\"active\":true},{\"queryRef\":\"dim_date.week_start_date.Variation.Date Hierarchy.Month\",\"active\":true},{\"queryRef\":\"dim_date.week_start_date.Variation.Date Hierarchy.Day\",\"active\":true}],\"Y\":[{\"queryRef\":\"Deals measures.Antall konsulenter\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"d1\",\"Entity\":\"Deals measures\",\"Type\":0}],\"Select\":[{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"week_start_date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"dim_date.week_start_date.Variation.Date Hierarchy.Year\",\"NativeReferenceName\":\"week_start_date Year\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"week_start_date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Quarter\"},\"Name\":\"dim_date.week_start_date.Variation.Date Hierarchy.Quarter\",\"NativeReferenceName\":\"week_start_date Quarter\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"week_start_date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"dim_date.week_start_date.Variation.Date Hierarchy.Month\",\"NativeReferenceName\":\"week_start_date Month\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"week_start_date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Day\"},\"Name\":\"dim_date.week_start_date.Variation.Date Hierarchy.Day\",\"NativeReferenceName\":\"week_start_date Day\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d1\"}},\"Property\":\"Antall konsulenter\"},\"Name\":\"Deals measures.Antall konsulenter\",\"NativeReferenceName\":\"Antall konsulenter\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 223.12,
+          "width": 1230.83,
+          "x": 22.02,
+          "y": 463.85,
+          "z": 5.00
+        },
+        {
+          "config": "{\"name\":\"7d4f42dab2e67c2b674e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":447.3394495412844,\"y\":5.23517382413088,\"z\":2,\"width\":380,\"height\":110,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Deals measures.Antall konsulenter\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Deals measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Antall konsulenter\"},\"Name\":\"Deals measures.Antall konsulenter\",\"NativeReferenceName\":\"Antall konsulenter\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Antall konsulenter\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 380.00,
+          "x": 447.34,
+          "y": 5.24,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"8a325fae0d3b007232d8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":662.7522935779816,\"y\":131.3761467889908,\"z\":0,\"width\":590.0917431192661,\"height\":322.93577981651373,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_employee.line_manager\",\"active\":true}],\"Y\":[{\"queryRef\":\"Deals measures.Faktiske timer\"},{\"queryRef\":\"Deals measures.Budget\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Deals measures\",\"Type\":0},{\"Name\":\"d1\",\"Entity\":\"dim_employee\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d1\"}},\"Property\":\"line_manager\"},\"Name\":\"dim_employee.line_manager\",\"NativeReferenceName\":\"line_manager\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Budget\"},\"Name\":\"Deals measures.Budget\",\"NativeReferenceName\":\"Budget\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Faktiske timer\"},\"Name\":\"Deals measures.Faktiske timer\",\"NativeReferenceName\":\"Faktiske timer\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Faktiske timer\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"categoryAxis\":[{\"properties\":{\"innerPadding\":{\"expr\":{\"Literal\":{\"Value\":\"4L\"}}}}}],\"layout\":[{\"properties\":{\"clusteredGapOverlaps\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"clusteredGapSize\":{\"expr\":{\"Literal\":{\"Value\":\"68D\"}}}}}],\"dataPoint\":[{\"properties\":{\"fillTransparency\":{\"expr\":{\"Literal\":{\"Value\":\"78D\"}}},\"borderShow\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}},\"selector\":{\"metadata\":\"Deals measures.Budget\"}}],\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"showSeries\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}},\"selector\":{\"metadata\":\"Deals measures.Budget\"}},{\"properties\":{\"dynamicLabelValue\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Deals measures\"}},\"Property\":\"Avvik %\"}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":1}}],\"metadata\":\"Deals measures.Faktiske timer\",\"highlightMatching\":1}},{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Conditional\":{\"Cases\":[{\"Condition\":{\"Comparison\":{\"ComparisonKind\":2,\"Left\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Deals measures\"}},\"Property\":\"Avvik %\"}},\"Right\":{\"Literal\":{\"Value\":\"0D\"}}}},\"Value\":{\"Literal\":{\"Value\":\"'#00CC0A'\"}}},{\"Condition\":{\"Comparison\":{\"ComparisonKind\":3,\"Left\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Deals measures\"}},\"Property\":\"Avvik %\"}},\"Right\":{\"Literal\":{\"Value\":\"0D\"}}}},\"Value\":{\"Literal\":{\"Value\":\"'#D64550'\"}}}]}}}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":1}}],\"metadata\":\"Deals measures.Faktiske timer\"}}]}}}",
+          "filters": "[]",
+          "height": 322.94,
+          "width": 590.09,
+          "x": 662.75,
+          "y": 131.38,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"ecd42af91ee47dba73a8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":22.01834862385321,\"y\":126.23853211009174,\"z\":4,\"width\":626.7889908256881,\"height\":328.07339449541286,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_employee.office_location\",\"active\":true}],\"Y\":[{\"queryRef\":\"Deals measures.Inntekt (EUR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d1\",\"Entity\":\"dim_employee\",\"Type\":0},{\"Name\":\"d\",\"Entity\":\"Deals measures\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d1\"}},\"Property\":\"office_location\"},\"Name\":\"dim_employee.office_location\",\"NativeReferenceName\":\"office_location\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Inntekt (EUR)\"},\"Name\":\"Deals measures.Inntekt (EUR)\",\"NativeReferenceName\":\"Inntekt (EUR)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Inntekt (EUR)\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"labels\":[{\"properties\":{\"position\":{\"expr\":{\"Literal\":{\"Value\":\"'preferOutside'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 328.07,
+          "width": 626.79,
+          "x": 22.02,
+          "y": 126.24,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"fd914cacbae30d021999\",\"layouts\":[{\"id\":0,\"position\":{\"x\":872.6605504587155,\"y\":5.137614678899082,\"z\":1,\"width\":380.1834862385321,\"height\":110.09174311926606,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Deals measures.Faktureringsgrad %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Deals measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Faktureringsgrad %\"},\"Name\":\"Deals measures.Faktureringsgrad %\",\"NativeReferenceName\":\"Faktureringsgrad %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Faktureringsgrad %\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 110.09,
+          "width": 380.18,
+          "x": 872.66,
+          "y": 5.14,
+          "z": 1.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

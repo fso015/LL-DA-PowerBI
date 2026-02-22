@@ -1,0 +1,120 @@
+table 'Deals measures'
+	lineageTag: 2dc9af7c-388d-447a-a7e7-ef664a90d961
+
+	measure Budget = SUM('fact_utilization'[planned_hours])
+		formatString: #,##0.0
+		lineageTag: 8fb45e05-8b80-4aa0-a5a1-d603770b4084
+
+	measure 'Planlagte timer' = SUM('fact_utilization'[planned_hours])
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000001
+
+	measure 'Faktiske timer' = SUM('fact_utilization'[actual_hours])
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000002
+
+	measure 'Fakturerbare timer' = SUM('fact_utilization'[billable_hours])
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000003
+
+	measure 'Avvik timer' = [Faktiske timer] - [Planlagte timer]
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000004
+
+	measure 'Avvik %' = DIVIDE([Avvik timer], [Planlagte timer])
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000005
+
+	measure 'Utnyttelsesgrad %' = DIVIDE([Faktiske timer], [Planlagte timer])
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000006
+
+	measure 'Faktureringsgrad %' = DIVIDE([Fakturerbare timer], [Faktiske timer])
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000007
+
+	measure 'Effektiv faktureringsgrad %' = DIVIDE([Fakturerbare timer], [Planlagte timer])
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000008
+
+	measure 'Inntekt (EUR)' = SUM('fact_utilization'[revenue_eur])
+		formatString: € #,##0
+		lineageTag: aa000001-0000-4000-8000-000000000009
+
+	measure 'Inntekt per fakturerbar time' = DIVIDE([Inntekt (EUR)], [Fakturerbare timer])
+		formatString: € #,##0.00
+		lineageTag: aa000001-0000-4000-8000-000000000010
+
+	measure 'Inntekt YTD' =
+			TOTALYTD(
+			    [Inntekt (EUR)],
+			    'dim_date'[week_start_date]
+			)
+		formatString: € #,##0
+		lineageTag: aa000001-0000-4000-8000-000000000011
+
+	measure 'Faktiske timer YTD' =
+			TOTALYTD(
+			    [Faktiske timer],
+			    'dim_date'[week_start_date]
+			)
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000012
+
+	measure 'Inntekt forrige år' =
+			CALCULATE(
+			    [Inntekt (EUR)],
+			    SAMEPERIODLASTYEAR('dim_date'[week_start_date])
+			)
+		formatString: € #,##0
+		lineageTag: aa000001-0000-4000-8000-000000000013
+
+	measure 'Inntekt vekst %' = DIVIDE([Inntekt (EUR)] - [Inntekt forrige år], [Inntekt forrige år])
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000014
+
+	measure 'Antall konsulenter' = DISTINCTCOUNT('fact_utilization'[dim_employee_key])
+		formatString: 0
+		lineageTag: aa000001-0000-4000-8000-000000000015
+
+	measure 'Antall prosjekter' = DISTINCTCOUNT('fact_utilization'[dim_project_key])
+		formatString: 0
+		lineageTag: aa000001-0000-4000-8000-000000000016
+
+	measure 'Tilgjengelig kapasitet (timer)' = CALCULATE(DISTINCTCOUNT('fact_utilization'[dim_employee_key])) * 40
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000017
+
+	measure 'Restkapasitet (timer)' = [Tilgjengelig kapasitet (timer)] - [Faktiske timer]
+		formatString: #,##0.0
+		lineageTag: aa000001-0000-4000-8000-000000000018
+
+	measure 'Gj.snitt utnyttelse per konsulent %' =
+			AVERAGEX(
+			    VALUES('fact_utilization'[dim_employee_key]),
+			    DIVIDE(
+			        CALCULATE(SUM('fact_utilization'[actual_hours])),
+			        CALCULATE(SUM('fact_utilization'[planned_hours]))
+			    )
+			)
+		formatString: 0.0%
+		lineageTag: aa000001-0000-4000-8000-000000000019
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: cfaab10f-e27b-4dfe-be80-f56cbebee9ae
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deals measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 70e7c074ee45435abf1f6fd6b5990e87
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 49.999999999999986,
+            "y": -50
+          },
+          "nodeIndex": "dim_client",
+          "nodeLineageTag": "95ad9cbe-314c-4112-87cc-b9d529795f9e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 341.30025712037241,
+            "y": 966.27117538204811
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "d6b688af-aba4-45f6-93a7-bb9f062fe9fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 903.18832024529127,
+            "y": 901.54478773324854
+          },
+          "nodeIndex": "dim_employee",
+          "nodeLineageTag": "0ec49517-dac9-499b-9b95-9fb0c6aed39c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 324.96108151175554,
+            "y": 248.17334656208868
+          },
+          "nodeIndex": "dim_project",
+          "nodeLineageTag": "dad6b480-b11f-40f3-905e-2cce1d9e4fc8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 903.23520201598615,
+            "y": 495.55029087322362
+          },
+          "nodeIndex": "dim_role",
+          "nodeLineageTag": "85b93c73-9614-4f65-bfb9-23dd4a76d091",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 607.48386688440723,
+            "y": 601.87807385960468
+          },
+          "nodeIndex": "fact_utilization",
+          "nodeLineageTag": "0038c0f3-67f3-489d-ae4d-b60430edf74c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1137.235202015986,
+            "y": 558.135587691024
+          },
+          "nodeIndex": "Deals measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823169,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

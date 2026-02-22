@@ -1,0 +1,59 @@
+table dim_role
+	lineageTag: 85b93c73-9614-4f65-bfb9-23dd4a76d091
+
+	column dim_role_key
+		dataType: string
+		lineageTag: 11a587fc-c4f8-4ceb-b01c-22763cdd9180
+		summarizeBy: none
+		sourceColumn: dim_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_code
+		dataType: string
+		lineageTag: daa2835e-2939-4c16-87a2-4a5850cf3d4e
+		summarizeBy: none
+		sourceColumn: role_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_name
+		dataType: string
+		lineageTag: 0b262ffc-5874-47d5-9e83-56231ab6b0e2
+		summarizeBy: none
+		sourceColumn: role_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_level
+		dataType: int64
+		formatString: 0
+		lineageTag: bb8454c8-1728-47df-a89d-62f24ee1e01d
+		summarizeBy: none
+		sourceColumn: grade_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_rate_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: a8c752d8-fc4d-4786-b0ed-20770071dd47
+		summarizeBy: none
+		sourceColumn: standard_rate_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_role = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fsorum001\Documents\code\pbi\LL-DA-PowerBI\dummy-data\dim_role.csv"),[Delimiter=";", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dim_role_key", type text}, {"role_code", type text}, {"role_name", type text}, {"grade_level", Int64.Type}, {"standard_rate_eur", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

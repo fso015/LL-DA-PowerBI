@@ -1,0 +1,121 @@
+table dim_project
+	lineageTag: dad6b480-b11f-40f3-905e-2cce1d9e4fc8
+
+	column dim_project_key
+		dataType: string
+		lineageTag: 68894fd1-55f1-4bc4-95eb-9ca650bfb5cb
+		summarizeBy: none
+		sourceColumn: dim_project_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: string
+		lineageTag: 7d05a68a-b67d-45a4-9a52-0eb9ca8de2ac
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name
+		dataType: string
+		lineageTag: e82072be-ef7f-458f-b381-3c313804bf21
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_client_key
+		dataType: string
+		lineageTag: 82ac6c39-4c45-4c3c-ba0b-d6fb187321ea
+		summarizeBy: none
+		sourceColumn: dim_client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_type
+		dataType: string
+		lineageTag: 15d952d3-337c-4b5d-9fa9-9e4b95ddb76d
+		summarizeBy: none
+		sourceColumn: project_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column technology_stack
+		dataType: string
+		lineageTag: 3176e971-a548-4ff4-852c-50ce5be8e81e
+		summarizeBy: none
+		sourceColumn: technology_stack
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_status
+		dataType: string
+		lineageTag: e20b774e-f739-49e0-96ff-5a7d14ef1c98
+		summarizeBy: none
+		sourceColumn: project_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89e0dcfb-8da7-4bd8-9e8b-55116d21ad00
+		summarizeBy: none
+		sourceColumn: project_start_date
+
+		variation Variation
+			isDefault
+			relationship: 5fdaace4-e472-4962-8374-fbf17609c8ee
+			defaultHierarchy: LocalDateTable_ffac1e3c-a304-41dc-8290-03d5d30310de.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column project_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15594d95-a169-461f-b55f-3c74f2732bff
+		summarizeBy: none
+		sourceColumn: project_end_date
+
+		variation Variation
+			isDefault
+			relationship: 277cafd1-19e6-4488-a977-30f4e6a8de51
+			defaultHierarchy: LocalDateTable_3c8269ec-c93e-4fdd-8193-909584b33ed7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column engagement_code
+		dataType: string
+		lineageTag: fa6434f3-0197-4e17-ba71-1a94e7defd67
+		summarizeBy: none
+		sourceColumn: engagement_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_manager
+		dataType: string
+		lineageTag: 06884761-3c6b-4469-b5db-be154eb68a5a
+		summarizeBy: none
+		sourceColumn: engagement_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_project = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fsorum001\Documents\code\pbi\LL-DA-PowerBI\dummy-data\dim_project.csv"),[Delimiter=";", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dim_project_key", type text}, {"project_id", type text}, {"project_name", type text}, {"dim_client_key", type text}, {"project_type", type text}, {"technology_stack", type text}, {"project_status", type text}, {"project_start_date", type date}, {"project_end_date", type date}, {"engagement_code", type text}, {"engagement_manager", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

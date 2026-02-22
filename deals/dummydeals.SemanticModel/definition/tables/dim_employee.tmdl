@@ -1,0 +1,97 @@
+table dim_employee
+	lineageTag: 0ec49517-dac9-499b-9b95-9fb0c6aed39c
+
+	column dim_employee_key
+		dataType: string
+		lineageTag: f508c874-0c52-4ccb-bc4b-045a257099e0
+		summarizeBy: none
+		sourceColumn: dim_employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: string
+		lineageTag: f0bfbeee-4449-4921-9699-42c3cf2bc4a2
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 8798ba95-2943-4ed7-96bc-574bd8ef1df3
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: e21aabc4-39ff-49ea-b72b-cf4f984a3889
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 61023353-8d00-4c8a-8c90-a85946cac487
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column practice_area
+		dataType: string
+		lineageTag: 84de94f4-3769-4aba-9416-53213cab1da1
+		summarizeBy: none
+		sourceColumn: practice_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column office_location
+		dataType: string
+		lineageTag: 15b5a6ff-58fe-42b5-aae2-59ac0cf8fe16
+		summarizeBy: none
+		sourceColumn: office_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15705438-4402-4257-816b-bb938089e8e5
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: ae72c18e-0c3d-4c5b-8bd6-2535559821b7
+			defaultHierarchy: LocalDateTable_ec68dd9b-2e08-4925-8440-b2b01baaafd1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column line_manager
+		dataType: string
+		lineageTag: 360fa6de-e736-4b0d-8ef6-c82dcc67b913
+		summarizeBy: none
+		sourceColumn: line_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fsorum001\Documents\code\pbi\LL-DA-PowerBI\dummy-data\dim_employee.csv"),[Delimiter=";", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dim_employee_key", type text}, {"employee_id", type text}, {"full_name", type text}, {"email", type text}, {"title", type text}, {"practice_area", type text}, {"office_location", type text}, {"hire_date", type date}, {"line_manager", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

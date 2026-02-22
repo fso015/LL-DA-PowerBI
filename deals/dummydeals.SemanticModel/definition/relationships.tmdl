@@ -1,0 +1,42 @@
+relationship 5fdaace4-e472-4962-8374-fbf17609c8ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_project.project_start_date
+	toColumn: LocalDateTable_ffac1e3c-a304-41dc-8290-03d5d30310de.Date
+
+relationship 277cafd1-19e6-4488-a977-30f4e6a8de51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_project.project_end_date
+	toColumn: LocalDateTable_3c8269ec-c93e-4fdd-8193-909584b33ed7.Date
+
+relationship ae72c18e-0c3d-4c5b-8bd6-2535559821b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_employee.hire_date
+	toColumn: LocalDateTable_ec68dd9b-2e08-4925-8440-b2b01baaafd1.Date
+
+relationship 41943ce8-4e8c-4d1a-968d-74c01c6c13ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.week_start_date
+	toColumn: LocalDateTable_e0bfeb10-3408-42e4-b64f-19ddb00ffd80.Date
+
+relationship AutoDetected_b3720cd9-e3a7-4141-9760-f8a56119a662
+	fromColumn: fact_utilization.dim_date_key
+	toColumn: dim_date.dim_date_key
+
+relationship AutoDetected_cfe410d9-9d45-4727-8af5-ac1036cb28f4
+	fromColumn: fact_utilization.dim_employee_key
+	toColumn: dim_employee.dim_employee_key
+
+relationship AutoDetected_c0cdc139-2fd9-4769-8322-204ed05df560
+	fromColumn: fact_utilization.dim_project_key
+	toColumn: dim_project.dim_project_key
+
+relationship AutoDetected_c9c6b8f2-b8f2-4f7e-bc97-f5dc6f732051
+	fromColumn: fact_utilization.dim_role_key
+	toColumn: dim_role.dim_role_key
+
+relationship AutoDetected_8108a659-bea9-493e-b76b-b54a14ba677e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_client.dim_client_key
+	toColumn: dim_project.dim_client_key
+

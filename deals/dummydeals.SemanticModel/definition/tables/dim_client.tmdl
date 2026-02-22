@@ -1,0 +1,74 @@
+table dim_client
+	lineageTag: 95ad9cbe-314c-4112-87cc-b9d529795f9e
+
+	column dim_client_key
+		dataType: string
+		lineageTag: 96f0183d-9b79-4d2b-b81c-cd4fe8759e4f
+		summarizeBy: none
+		sourceColumn: dim_client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: 04403c96-4317-4b8b-935d-603f5a24bf97
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_name
+		dataType: string
+		lineageTag: 90700cb1-e6ae-4ef6-9f8e-6614a0000841
+		summarizeBy: none
+		sourceColumn: client_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: 54d09209-47c6-4d2c-9692-a7bb5dc9ea98
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 49e10e94-b791-46b4-a271-6ce8ca93728e
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 84e7b598-55a4-4826-bd2d-82e73b79ff4a
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column deal_value_bucket
+		dataType: string
+		lineageTag: 43fc3da3-e07d-4a9f-b376-d70e2cdbbb05
+		summarizeBy: none
+		sourceColumn: deal_value_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fsorum001\Documents\code\pbi\LL-DA-PowerBI\dummy-data\dim_client.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"dim_client_key", type text}, {"client_id", type text}, {"client_name", type text}, {"industry", type text}, {"country", type text}, {"transaction_type", type text}, {"deal_value_bucket", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

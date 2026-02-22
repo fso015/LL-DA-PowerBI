@@ -1,0 +1,108 @@
+table fact_utilization
+	lineageTag: 0038c0f3-67f3-489d-ae4d-b60430edf74c
+
+	column fact_utilization_key
+		dataType: string
+		lineageTag: 4f27d390-85c7-4a9f-93b2-adab966c1894
+		summarizeBy: none
+		sourceColumn: fact_utilization_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_date_key
+		dataType: string
+		lineageTag: 4793b06e-3688-4be0-839e-5915b249767d
+		summarizeBy: none
+		sourceColumn: dim_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_employee_key
+		dataType: string
+		lineageTag: 1610f1cb-7cfc-4ef5-bd4a-255cd647bd65
+		summarizeBy: none
+		sourceColumn: dim_employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_project_key
+		dataType: string
+		lineageTag: 1402d3ec-e567-4924-a0f3-0b999f4adb48
+		summarizeBy: none
+		sourceColumn: dim_project_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_role_key
+		dataType: string
+		lineageTag: ac39dda7-d9eb-4850-82b4-749be5306470
+		summarizeBy: none
+		sourceColumn: dim_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_hours
+		dataType: double
+		lineageTag: fc7463f3-2583-45f3-a76f-c6cdbbba4a59
+		summarizeBy: sum
+		sourceColumn: planned_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_hours
+		dataType: double
+		lineageTag: 95dfb968-5862-48ab-9c1c-52d2d6fdec7f
+		summarizeBy: sum
+		sourceColumn: actual_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column billable_hours
+		dataType: double
+		lineageTag: 846153d8-799a-496f-b593-65852f7e743c
+		summarizeBy: sum
+		sourceColumn: billable_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column utilization_pct
+		dataType: double
+		lineageTag: 9213ac50-a159-44df-aa78-b8a329980c1f
+		summarizeBy: sum
+		sourceColumn: utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_eur
+		dataType: double
+		lineageTag: ea8b7b29-7c97-4729-b4dd-7843750c83e2
+		summarizeBy: sum
+		sourceColumn: revenue_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_utilization = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fsorum001\Documents\code\pbi\LL-DA-PowerBI\dummy-data\fact_utilization.csv"),[Delimiter=";", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"fact_utilization_key", type text}, {"dim_date_key", type text}, {"dim_employee_key", type text}, {"dim_project_key", type text}, {"dim_role_key", type text}}),
+				    #"Changed Type Numeric" = Table.TransformColumnTypes(#"Changed Type",{{"planned_hours", type number}, {"actual_hours", type number}, {"billable_hours", type number}, {"utilization_pct", type number}, {"revenue_eur", type number}}, "nb-NO")
+				in
+				    #"Changed Type Numeric"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
